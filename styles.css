@@ -1266,7 +1266,7 @@
     width: 100%;
     min-width: 0;
     overflow: visible;
-    padding: 12px 20px;
+    padding: 20px 28px;
   }
 
   .eyewear-showcase__stage {
@@ -1494,7 +1494,7 @@
 
   .eyewear-showcase__float--gucci {
     top: 4%;
-    left: -6%;
+    left: 0;
     width: 168px;
     height: 168px;
     animation: eyewear-float-slow 7s ease-in-out infinite;
@@ -1503,7 +1503,7 @@
 
   .eyewear-showcase__float--rayban {
     top: 10%;
-    right: -4%;
+    right: 0;
     width: 152px;
     height: 152px;
     animation: eyewear-float-slower 8.5s ease-in-out infinite 0.8s;
@@ -1512,7 +1512,7 @@
 
   .eyewear-showcase__float--nike {
     bottom: 12%;
-    left: -2%;
+    left: 2%;
     width: 144px;
     height: 144px;
     animation: eyewear-float-slow 7.5s ease-in-out infinite 1.4s;
@@ -1521,7 +1521,7 @@
 
   .eyewear-showcase__float--prada {
     bottom: 4%;
-    right: -6%;
+    right: 0;
     width: 160px;
     height: 160px;
     animation: eyewear-float-slower 8s ease-in-out infinite 0.4s;
