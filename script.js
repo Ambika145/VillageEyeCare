@@ -454,6 +454,92 @@
 
   initEyewearShowcase();
 
+  // Why choose us slider (4 cards per slide on desktop)
+  const whySlider = document.getElementById('whySlider');
+  if (whySlider) {
+    const track = document.getElementById('whyTrack');
+    const pagination = document.getElementById('whyPagination');
+    const prevBtn = document.getElementById('whyPrev');
+    const nextBtn = document.getElementById('whyNext');
+    let cards = Array.from(track.querySelectorAll('.why-card'));
+    let currentSlide = 0;
+    let slideCount = 0;
+    let resizeTimer = null;
+
+    const getPerSlide = () => {
+      if (window.innerWidth < 640) return 1;
+      if (window.innerWidth < 900) return 2;
+      if (window.innerWidth < 1200) return 3;
+      return 4;
+    };
+
+    const buildSlides = () => {
+      cards = Array.from(track.querySelectorAll('.why-card'));
+      const perSlide = getPerSlide();
+      track.innerHTML = '';
+      slideCount = 0;
+
+      for (let i = 0; i < cards.length; i += perSlide) {
+        const chunk = cards.slice(i, i + perSlide);
+        const slide = document.createElement('div');
+        slide.className = 'why-slide';
+
+        const grid = document.createElement('div');
+        grid.className = 'why-slide-grid';
+
+        chunk.forEach(card => grid.appendChild(card));
+        slide.appendChild(grid);
+        track.appendChild(slide);
+        slideCount += 1;
+      }
+
+      currentSlide = Math.min(currentSlide, Math.max(slideCount - 1, 0));
+      renderPagination();
+      goTo(currentSlide, false);
+    };
+
+    const renderPagination = () => {
+      pagination.innerHTML = '';
+      for (let i = 0; i < slideCount; i += 1) {
+        const page = document.createElement('button');
+        page.type = 'button';
+        page.className = 'why-slider-page' + (i === currentSlide ? ' active' : '');
+        page.textContent = String(i + 1);
+        page.setAttribute('role', 'tab');
+        page.setAttribute('aria-label', `Page ${i + 1}`);
+        page.setAttribute('aria-selected', i === currentSlide ? 'true' : 'false');
+        page.addEventListener('click', () => goTo(i));
+        pagination.appendChild(page);
+      }
+    };
+
+    const goTo = (index, animate = true) => {
+      currentSlide = Math.max(0, Math.min(index, slideCount - 1));
+      if (!animate) track.style.transition = 'none';
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      if (!animate) {
+        track.offsetHeight;
+        track.style.transition = '';
+      }
+      pagination.querySelectorAll('.why-slider-page').forEach((page, i) => {
+        page.classList.toggle('active', i === currentSlide);
+        page.setAttribute('aria-selected', i === currentSlide ? 'true' : 'false');
+      });
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide >= slideCount - 1;
+    };
+
+    prevBtn.addEventListener('click', () => goTo(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goTo(currentSlide + 1));
+
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildSlides, 150);
+    });
+
+    buildSlides();
+  }
+
   // Doctors slider (4 cards per slide on desktop)
   const doctorsSlider = document.getElementById('doctorsSlider');
   if (doctorsSlider) {

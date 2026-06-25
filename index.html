@@ -564,32 +564,46 @@
     <h2 class="section-title">Why Patients Choose<br /><strong>Village Eyecare</strong></h2>
   </div>
 
-  <div class="why-grid stagger-grid">
-    <div class="why-card">
-      <div class="why-card-number">01</div>
-      <div class="why-card-title">Experienced Doctors</div>
-      <div class="why-card-text">Our skilled optometrists provide personalized care focused on your comfort, vision, and long-term eye health.</div>
+  <div class="why-slider reveal" data-reveal id="whySlider" aria-label="Why choose us carousel">
+    <button type="button" class="why-slider-arrow why-slider-prev" id="whyPrev" aria-label="Previous reasons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+
+    <div class="why-slider-viewport">
+      <div class="why-slider-track" id="whyTrack">
+        <div class="why-card">
+          <div class="why-card-number">01</div>
+          <div class="why-card-title">Experienced Doctors</div>
+          <div class="why-card-text">Our skilled optometrists provide personalized care focused on your comfort, vision, and long-term eye health.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-number">02</div>
+          <div class="why-card-title">Advanced Diagnostic Technology</div>
+          <div class="why-card-text">We use modern testing equipment to detect eye conditions earlier and provide more effective treatment.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-number">03</div>
+          <div class="why-card-title">Specialty Eye Care</div>
+          <div class="why-card-text">From dry eye treatment to keratoconus management and myopia control, we offer advanced solutions for complex vision needs.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-number">04</div>
+          <div class="why-card-title">Designer Eyewear</div>
+          <div class="why-card-text">Explore a curated collection of premium eyewear from leading brands around the world.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-card-number">05</div>
+          <div class="why-card-title">Community Focused</div>
+          <div class="why-card-text">For over 20 years, Village Eyecare has proudly served and supported the Chicago community through education, outreach, and local initiatives.</div>
+        </div>
+      </div>
     </div>
-    <div class="why-card">
-      <div class="why-card-number">02</div>
-      <div class="why-card-title">Advanced Diagnostic Technology</div>
-      <div class="why-card-text">We use modern testing equipment to detect eye conditions earlier and provide more effective treatment.</div>
-    </div>
-    <div class="why-card">
-      <div class="why-card-number">03</div>
-      <div class="why-card-title">Specialty Eye Care</div>
-      <div class="why-card-text">From dry eye treatment to keratoconus management and myopia control, we offer advanced solutions for complex vision needs.</div>
-    </div>
-    <div class="why-card">
-      <div class="why-card-number">04</div>
-      <div class="why-card-title">Designer Eyewear</div>
-      <div class="why-card-text">Explore a curated collection of premium eyewear from leading brands around the world.</div>
-    </div>
-    <div class="why-card">
-      <div class="why-card-number">05</div>
-      <div class="why-card-title">Community Focused</div>
-      <div class="why-card-text">For over 20 years, Village Eyecare has proudly served and supported the Chicago community through education, outreach, and local initiatives.</div>
-    </div>
+
+    <button type="button" class="why-slider-arrow why-slider-next" id="whyNext" aria-label="Next reasons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <div class="why-slider-pagination" id="whyPagination" role="tablist" aria-label="Why choose us pages"></div>
   </div>
 </section>
 
